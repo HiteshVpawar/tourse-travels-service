@@ -1,17 +1,23 @@
+"use client";
+
+import { BUSINESS_EMAIL, BUSINESS_NAME, INSTAGRAM_URL, WHATSAPP_NUMBER } from "@/lib/business";
+import { usePreferences } from "@/components/AppPreferences";
 import Link from "next/link";
 
 export default function Footer() {
+  const { language, t } = usePreferences();
+
   return (
     <footer className="site-footer">
       <div className="container footer-grid">
         <div>
-          <Link href="/" className="brand footer-brand"><span className="brand-mark">MT</span><span className="brand-copy"><strong>MAHARASHTRA</strong><small>TOUR & TRAVELS</small></span></Link>
-          <p>Comfortable journeys across Maharashtra. Contact us on WhatsApp for fares and availability.</p>
+          <Link href="/#home" className="brand footer-brand"><span className="brand-mark">RT</span><span className="brand-copy"><strong>RAJE</strong><small>TOURS & TRAVELS</small></span></Link>
+          <p>{t(language, "footerDescription")}</p>
         </div>
-        <div><h3>Quick links</h3><Link href="/our-cars">Our Cars</Link><Link href="/routes">Popular Routes</Link><Link href="/about-us">About Us</Link><Link href="/contact-us">Contact Us</Link></div>
-        <div><h3>Booking</h3><a href="/#booking">Book a Taxi</a><p>WhatsApp number will be updated before launch.</p></div>
+        <div><h3>{t(language, "quickLinks")}</h3><Link href="/#cars">{t(language, "ourCars")}</Link><Link href="/#routes">{t(language, "popularRoutes")}</Link><Link href="/#about">{t(language, "aboutUs")}</Link><Link href="/#contact">{t(language, "contact")}</Link></div>
+        <div><h3>{t(language, "getInTouch")}</h3><a href={`https://wa.me/${WHATSAPP_NUMBER}`} target="_blank" rel="noreferrer">{t(language, "whatsappLabel")}: +{WHATSAPP_NUMBER}</a><a href={`mailto:${BUSINESS_EMAIL}`}>{BUSINESS_EMAIL}</a><a href={INSTAGRAM_URL} target="_blank" rel="noreferrer">Instagram</a></div>
       </div>
-      <div className="container footer-bottom">© {new Date().getFullYear()} Maharashtra Tour & Travels. All rights reserved.</div>
+      <div className="container footer-bottom">© {new Date().getFullYear()} {BUSINESS_NAME}. {t(language, "allRightsReserved")}</div>
     </footer>
   );
 }

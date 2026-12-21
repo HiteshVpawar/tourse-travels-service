@@ -1,5 +1,11 @@
+"use client";
+
+import { BUSINESS_NAME, WHATSAPP_NUMBER } from "@/lib/business";
+import { usePreferences } from "@/components/AppPreferences";
+
 export default function WhatsAppFloat() {
-  const phone = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER?.replace(/\D/g, "");
-  const href = phone && !phone.includes("XXXXXXXXXX") ? `https://wa.me/${phone}` : "/#booking";
-  return <a className="whatsapp-float" href={href} target={href === "/#booking" ? undefined : "_blank"} rel="noreferrer" aria-label="Contact us on WhatsApp">◉</a>;
+  const { language, t } = usePreferences();
+  const message = encodeURIComponent(`${t(language, "whatsappGreeting", { business: BUSINESS_NAME })} ${t(language, "bookingEnquiry")}`);
+  const href = `https://wa.me/${WHATSAPP_NUMBER}?text=${message}`;
+  return <a className="whatsapp-float" href={href} target="_blank" rel="noreferrer" aria-label={t(language, "whatsappEnquiries")}>◉</a>;
 }
